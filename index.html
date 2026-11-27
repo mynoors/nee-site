@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הנדסת חשמל נור – הצעות מחיר ותעודות</title>
-<meta name="appver" content="27.11 ו׳">
+<meta name="appver" content="27.11 ז׳">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1A4590"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +87,8 @@ table.ot{width:100%;border-collapse:collapse;font-size:14px}table.ot th{backgrou
 .printonly{display:none}#pdfbox table.ot{font-size:10pt}
 @media print{tr.opt:has(span.prn:empty){display:none}.printonly{display:block}.doc{page-break-after:always}body{background:#fff}.noprint,.scr{display:none!important}span.prn{display:inline}ul.prn{display:block}.app{max-width:none;padding:0}.docwrap{overflow:visible;margin:0}.doc{width:210mm;max-width:none;height:296mm;overflow:hidden}.sign i{height:13mm}}
 @media screen and (max-width:560px){.docwrap .dhead{padding:16px 14px 12px}.docwrap .dbody{padding:14px 12px 18px}.docwrap .dbody td{display:block;width:100%!important;border-bottom:0;padding:2px 0}.docwrap .dbody tr{display:block;padding:7px 0;border-bottom:1px solid var(--line)}.docwrap .sign{flex-direction:column;gap:14px}.docwrap .meta{flex-direction:column;gap:6px}.docwrap .brand .n2{font-size:40px}}
+.a4fit{margin-top:10px;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(20,41,75,.18)}.a4{width:210mm;background:#fff}.a4 .doc{width:210mm;max-width:none;min-height:296mm;box-shadow:none;margin:0}.a4 .sign i{height:13mm}.a4 .brand .n1{letter-spacing:0;font-size:15pt}.a4 .dbody ul{list-style:none;padding:0}.a4 .dbody ul:not(.chk) li::before{content:"•  ";color:var(--blue);font-weight:700}
+@media print{.a4fit{box-shadow:none}.a4{zoom:1!important}}
 #pdfbox{position:fixed;left:-10000px;top:0;width:210mm;background:#fff}
 #pdfbox tr.opt:has(span.prn:empty){display:none}#pdfbox .scr{display:none!important}#pdfbox span.prn{display:inline}#pdfbox ul.prn{display:block}#pdfbox .doc{width:210mm;max-width:none;height:296mm;overflow:hidden}#pdfbox .sign i{height:13mm}#pdfbox .brand .n1{letter-spacing:0;font-size:15pt}#pdfbox .dbody ul{list-style:none;padding:0}#pdfbox .dbody ul:not(.chk) li::before{content:"•  ";color:var(--blue);font-weight:700}
 @media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -94,7 +96,7 @@ table.ot{width:100%;border-collapse:collapse;font-size:14px}table.ot th{backgrou
 </head>
 <body>
 <div class="app">
-  <div class="top noprint"><h1>הנדסת חשמל נור<small>הצעות מחיר ותעודות התקנה · גרסה 27.11 ו׳</small></h1><span id="sync" role="status" style="font-size:12px;opacity:.9;text-align:left;max-width:45%"></span></div>
+  <div class="top noprint"><h1>הנדסת חשמל נור<small>הצעות מחיר ותעודות התקנה · גרסה 27.11 ז׳</small></h1><span id="sync" role="status" style="font-size:12px;opacity:.9;text-align:left;max-width:45%"></span></div>
   <div class="nav noprint" id="nav"></div>
   <div id="view"></div>
 </div>
@@ -376,8 +378,8 @@ function custState(){var j=V.draft,b=$('#cgo'),n=$('#cname');if(!b||!j)return;j.
   Array.prototype.forEach.call(document.querySelectorAll('[data-p="q.signer"]'),function(x){x.textContent=j.q.signer});
   var w=$('#cwa');if(w){var price=j.q.price!==''&&!isNaN(j.q.price)?' על סך '+Number(j.q.price).toLocaleString('he-IL')+' ₪ לפני מע״מ':'';w.href=waLink(S.settings.biz.phone,'אני, '+(j.q.signer||'')+', מאשר/ת את הצעת מחיר מס׳ '+j.no+price+'. חתמתי על ההצעה ב-'+(j.q.signedAt||nowText())+'.')}}
 function viewCustomer(j){
-  return'<div class="card noprint"><h2>הצעת מחיר מס׳ '+esc(j.no)+'</h2><p class="hint" style="margin-top:0">זו הצעת המחיר שנשלחה אליך מ'+esc(S.settings.biz.name)+'. לאישור: כתבו את שמכם, חתמו באצבע, ולחצו על הכפתור.</p></div>'
-  +'<div class="docwrap ro" id="dw">'+docQuote(j)+'</div>'
+  return'<div class="card noprint"><h2>הצעת מחיר מס׳ '+esc(j.no)+'</h2><p class="hint" style="margin-top:0">זו הצעת המחיר שנשלחה אליך מ'+esc(S.settings.biz.name)+'. אפשר להגדיל אותה בשתי אצבעות. לאישור: גוללים למטה, כותבים שם, חותמים באצבע ולוחצים על הכפתור.</p></div>'
+  +'<div class="a4fit noprint-shadow" id="dw"><div class="a4 ro">'+docQuote(j)+'</div></div>'
   +'<div class="card noprint"><h2>אישור וחתימה</h2><label>שם החותם<input id="cname" value="'+esc(j.q.signer)+'" autocomplete="name"></label><p class="hint">חתימה:</p>'+padHtml()
   +'<div class="row"><button class="btn" type="button" id="cgo" data-csend="1" disabled>אשר ושלח את ההצעה החתומה</button></div><p class="hint" id="ph" role="status">הכפתור יופעל אחרי שם וחתימה.</p>'
   +'<div class="row" id="cwr" style="display:none"><a class="btn alt" id="cwa" target="_blank" rel="noopener" href="#">שלח גם הודעת אישור בווטסאפ</a></div></div>';
@@ -476,9 +478,11 @@ function pdfClick(btn,j,over){
   makePdf(j,kind).then(function(blob){btn.disabled=false;ready={id:j.id+kind,blob:blob,name:(kind==='orders'?'sefer-hazmanot-':kind==='cert'?'teudat-hatkana-':'hatzaat-mechir-')+j.no+'.pdf'};send()},
   function(){btn.disabled=false;btn.textContent=label;say('הכנת ה-PDF נכשלה. בדקו שיש חיבור לאינטרנט ונסו שוב, או השתמשו בכפתור "הדפס".')});
 }
+function fitA4(){var f=document.querySelector('.a4fit'),a=f&&f.firstElementChild;if(!a)return;a.style.zoom='1';var z=f.clientWidth/a.offsetWidth;a.style.zoom=String(Math.min(1,z))}
+window.addEventListener('resize',fitA4);
 function render(){
   var j=cur();
-  if(CUSTOMER){$('#nav').innerHTML='';$('#view').innerHTML=viewCustomer(V.draft);initPad();custState();return}
+  if(CUSTOMER){$('#nav').innerHTML='';$('#view').innerHTML=viewCustomer(V.draft);initPad();custState();fitA4();return}
   if((V.name==='job'||V.name==='doc')&&!j)V={name:'list',kind:V.kind||'quote',id:null};
   nav();
   $('#view').innerHTML=V.name==='settings'?viewSettings():V.name==='orders'?viewOrders():V.name==='surveys'?viewSurveys():V.name==='job'?viewJob(j):V.name==='doc'?viewDoc(j):viewList(V.kind);
