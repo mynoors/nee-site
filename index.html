@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הנדסת חשמל נור – הצעות מחיר ותעודות</title>
+<meta name="appver" content="27.11 ו׳">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1A4590"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1A4590;--amber:#F5B301;--ink:#1c2430;--mut:#55657a;--line:#c9d1dc;--bg:#eef1f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:760px;margin:0 auto;padding:12px 12px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blue);color:#fff;border-radius:14px;padding:12px 14px}
+.top h1{margin:0;font-size:19px;font-weight:700}
+.top small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.nav{display:flex;gap:6px;margin:10px 0}
+.nav button{flex:1;min-height:44px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-weight:700;cursor:pointer}
+.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.card{background:#fff;border-radius:14px;padding:14px;margin-top:10px;box-shadow:0 1px 2px rgba(20,30,50,.06)}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.full{grid-column:1/-1}
+label{display:block;font-size:13.5px;font-weight:500;color:var(--mut)}
+label input,label select,label textarea{display:block;width:100%;margin-top:3px;min-height:44px;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;font-size:16px;color:var(--ink)}
+label textarea{min-height:92px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7aa7e0;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.alt{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.warn{background:#fff;color:#b3261e;border:1.5px solid #b3261e}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:0;border-radius:14px;padding:13px 14px;margin-top:8px;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,50,.06)}
+.job b{font-size:16px}.job span{display:block;font-size:13px;color:var(--mut)}
+.tag{flex:none;font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 10px;background:#e6ecf7;color:var(--blue)}
+.tag.due{background:#fde9c8;color:#7a4b00}.tag.done{background:#dff3e4;color:#1d6b35}
+.lnk{background:none;border:0;padding:0 4px;min-height:32px;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.stp{margin:14px 0 6px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stp:first-child{margin-top:0}.stp>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}details.more summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
+.warnbox{background:#fff4d6;border:1.5px solid #e2b33a;border-radius:10px;padding:9px 11px;font-size:14px;margin-top:10px}
+.log{margin:0;padding:0;list-style:none;font-size:14px}
+.log li{padding:6px 0;border-bottom:1px solid #e6eaf0}.log time{color:var(--mut);margin-left:8px;direction:ltr;unicode-bidi:isolate}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+/* document */
+.docwrap{overflow-x:auto;margin-top:10px}
+.doc{background:#fff;width:100%;max-width:210mm;margin:0 auto;display:flex;flex-direction:column;color:var(--ink);font-size:10.5pt;line-height:1.4}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4mm 10mm;padding:7mm 13mm 5mm}
+.brand{display:flex;align-items:center;gap:5mm;color:var(--blue)}
+.brand .n1{font-size:13pt;font-weight:500;letter-spacing:1.2mm}
+.brand .n2{font-size:40pt;font-weight:900;line-height:.95}
+.brand .n3{font-size:9.5pt;color:#3D4C66;margin-top:1mm}
+.info{font-size:9.5pt;color:var(--blue);line-height:1.6}
+.info b{font-weight:700}
+.bar1{height:2mm;background:var(--amber)}.bar2{height:4.5mm;background:var(--blue)}
+.dbody{padding:6mm 15mm 8mm;flex:1}
+.dbody h3{margin:0 0 1mm;font-size:19pt;color:var(--blue)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:10.5pt;border-bottom:.4pt solid var(--line);padding-bottom:3mm;margin-bottom:4mm}
+.dbody h4{margin:3.5mm 0 1.2mm;font-size:10.5pt;color:#fff;background:var(--blue);padding:1.2mm 3mm}
+.dbody ul{margin:0;padding-inline-start:6mm}
+.dbody table{width:100%;border-collapse:collapse}
+.dbody td{padding:1.2mm 3mm;border-bottom:.4pt solid var(--line)}
+.dbody td:first-child{width:44%;color:var(--mut)}.dbody td:last-child{font-weight:600}
+.price{margin-top:3.5mm;border:1pt solid var(--blue);padding:3mm 4mm;font-size:13pt;font-weight:700;display:flex;justify-content:space-between}
+.sign{display:flex;gap:10mm;margin-top:6mm;font-size:10pt}
+.sign div{flex:1}.sign i{min-height:13mm;border-bottom:.6pt solid var(--ink);margin-bottom:1mm;font-style:normal;font-weight:600;display:flex;align-items:flex-end;padding-bottom:1mm}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.ed{width:100%;min-height:42px;border:1.5px dashed #8fa9d6;border-radius:7px;background:#f3f7fe;padding:6px 9px;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+textarea.ed{min-height:96px;font-weight:400;line-height:1.45;resize:vertical;display:block}
+.two{display:flex;gap:6px}.two .ed{flex:1;min-width:0}
+.pr{display:flex;align-items:center;gap:8px}.pr .ed{width:130px}
+.meta .ed{width:auto}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:500;color:var(--ink);cursor:pointer}
+.ck input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--blue)}
+.addi{display:flex;gap:8px;margin-top:6px}.addi input{flex:1;min-width:0;min-height:44px;border:1.5px dashed #8fa9d6;border-radius:7px;background:#f3f7fe;padding:6px 9px;font-size:16px}
+ul.chk{list-style:none;padding:0!important}ul.chk li::before{content:"✓  ";color:var(--blue);font-weight:700}
+.pad{display:block;width:100%;max-width:600px;aspect-ratio:3/1;border:1.5px dashed #8fa9d6;border-radius:9px;background:#fff;touch-action:none;cursor:crosshair}
+.padwrap{margin-top:6mm;font-size:14px;color:var(--blue)}.padwrap .pad{margin-top:6px}
+@media screen{.docwrap .sign div{display:flex;flex-direction:column-reverse;justify-content:flex-end;font-weight:600;color:var(--mut)}.docwrap .sign i{color:var(--ink);margin:2px 0 0}.docwrap details.padwrap summary{cursor:pointer;min-height:32px}}
+.sign i.st{justify-content:center}.sign i.st img{max-height:30mm;max-width:100%;margin-bottom:-6mm}.sign:has(i.st img){margin-top:12mm}
+.sign i.sg{align-items:flex-end;justify-content:center}.sign i.sg img{max-height:13mm;max-width:100%}
+.signed{margin:1.5mm 0 0;font-size:8.5pt;color:var(--mut);text-align:left}
+.ro .scr{display:none!important}.ro span.prn{display:inline}.ro ul.prn{display:block}.ro tr.opt:has(span.prn:empty){display:none}
+.prn{display:none}
+@page{size:A4;margin:0}
+table.ot{width:100%;border-collapse:collapse;font-size:14px}table.ot th{background:var(--blue);color:#fff;text-align:right;padding:6px 8px;font-weight:700}table.ot td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)!important;font-weight:400!important;width:auto!important}table.ot td:first-child{font-weight:700!important;white-space:nowrap}table.ot tr.cx td{color:#8a93a1!important;text-decoration:line-through}table.ot tr.cx b{text-decoration:none;display:inline-block}
+.printonly{display:none}#pdfbox table.ot{font-size:10pt}
+@media print{tr.opt:has(span.prn:empty){display:none}.printonly{display:block}.doc{page-break-after:always}body{background:#fff}.noprint,.scr{display:none!important}span.prn{display:inline}ul.prn{display:block}.app{max-width:none;padding:0}.docwrap{overflow:visible;margin:0}.doc{width:210mm;max-width:none;height:296mm;overflow:hidden}.sign i{height:13mm}}
+@media screen and (max-width:560px){.docwrap .dhead{padding:16px 14px 12px}.docwrap .dbody{padding:14px 12px 18px}.docwrap .dbody td{display:block;width:100%!important;border-bottom:0;padding:2px 0}.docwrap .dbody tr{display:block;padding:7px 0;border-bottom:1px solid var(--line)}.docwrap .sign{flex-direction:column;gap:14px}.docwrap .meta{flex-direction:column;gap:6px}.docwrap .brand .n2{font-size:40px}}
+#pdfbox{position:fixed;left:-10000px;top:0;width:210mm;background:#fff}
+#pdfbox tr.opt:has(span.prn:empty){display:none}#pdfbox .scr{display:none!important}#pdfbox span.prn{display:inline}#pdfbox ul.prn{display:block}#pdfbox .doc{width:210mm;max-width:none;height:296mm;overflow:hidden}#pdfbox .sign i{height:13mm}#pdfbox .brand .n1{letter-spacing:0;font-size:15pt}#pdfbox .dbody ul{list-style:none;padding:0}#pdfbox .dbody ul:not(.chk) li::before{content:"•  ";color:var(--blue);font-weight:700}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top noprint"><h1>הנדסת חשמל נור<small>הצעות מחיר ותעודות התקנה · גרסה 27.11 ו׳</small></h1><span id="sync" role="status" style="font-size:12px;opacity:.9;text-align:left;max-width:45%"></span></div>
+  <div class="nav noprint" id="nav"></div>
+  <div id="view"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='nur-tool-v1';
+var QUOTE_ONLY=false;
+var CLOUD=false;
+var STAMP_UI=true; // משבצת חתימה וחותמת בהגדרות // שמירה בחשבון Claude: רק בגרסה פרטית שמצהירה על db // שלב ראשון: הצעת מחיר בלבד. false מחזיר את תעודת ההתקנה והסקר
+function surveyDef(){try{if(!/claude/i.test(location.hostname)&&!window.claude&&/^https?:/.test(location.protocol))return new URL('seker',location.href.split('#')[0].split('?')[0]).href}catch(e){}return'https://claude.ai/artifact/9N6cQKWCXm5pzPjYzBdyHT'}
+var NOCH='התקנה בלבד (העמדה של הלקוח)';
+var DEF={
+  biz:{name:'הנדסת חשמל נור',tagline:'ייעוץ · תכנון · ביצוע',address:'',phone:'',vat:'',email1:'',email2:''},
+  installer:{name:'',license:'',licType:'ראשי'},
+  nextNo:1,nextCertNo:1,nextOrderNo:1,yearly:'yes',
+  brands:'ZENO\nNEXUS\nתדיראן\n'+NOCH,
+  amps:'16\n20\n22\n25\n32',
+  includes:'עמדת טעינה כולל כבל טעינה 8 מטר\n-עמדת טעינה כולל כבל טעינה 5 מטר\nהתקנת עמדת הטעינה\nארון לעמדה\nבדיקות ואישור התקנה',
+  terms:'אחריות על ההתקנה והעבודה: 5 שנים.\nתקלה בתשתית ההתקנה בתקופת האחריות: הביקור והטיפול על חשבון המתקין.\nהוזמן ביקור בשל חשש לתקלה בהתקנה והתברר שהתקלה אינה בהתקנה: הלקוח יחויב בביקור בסך 450 ₪.\nלאחר תום האחריות: ביקור בסך 450 ₪.\nתקלה בעמדה עצמה: יש לפנות לחברה שמספקת את העמדה.',
+  note:'אם אורך התוואי יעלה על 20 מטר, הלקוח יחויב ב-45 ₪ לכל מטר נוסף.',
+  approve:'לאישור ההצעה יש להשיב "ההצעה מאושרת" בווטסאפ או במייל.',
+  feeds:'לוח חשמל ביתי / דירתי\nהמונה\nלוח חשמל ציבורי',sig:'',cable:'N2XY 5×2.5',ring:'6mA',surveyUrl:surveyDef()
+};
+var mem=null,cloud=null,cloudBusy=false,cloudDirty=false,cloudTimer=null,touched=false;
+function itemsFrom(t,allOn){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(x){var off=x.charAt(0)==='-';return{t:off?x.slice(1).trim():x,on:allOn||!off}})}
+function normalize(x){
+  if(!x||!x.settings)x={settings:{},jobs:[],certs:[]};
+  for(var k in DEF){if(x.settings[k]===undefined)x.settings[k]=JSON.parse(JSON.stringify(DEF[k]))}
+  if(x.settings.includes==='עמדת טעינה כולל כבל טעינה 8 מטר\nהתקנת עמדת הטעינה\nארון לעמדה\nבדיקות ואישור התקנה')x.settings.includes=DEF.includes;
+  if(lines(x.settings.brands).indexOf(NOCH)<0)x.settings.brands=x.settings.brands.replace(/\s+$/,'')+'\n'+NOCH;
+  if(!x.settings.surveyUrl||x.settings.surveyUrl==='https://claude.ai/artifact/9N6cQKWCXm5pzPjYzBdyHT'||/\/seker\/?$/.test(x.settings.surveyUrl))x.settings.surveyUrl=DEF.surveyUrl;
+  if(!Array.isArray(x.jobs))x.jobs=[];if(!Array.isArray(x.orders))x.orders=[];if(!Array.isArray(x.certs))x.certs=[];if(!Array.isArray(x.surveys))x.surveys=[];
+  x.jobs.forEach(function(j){if(!j.q.items)j.q.items=itemsFrom(j.q.includes,true);if(!j.log)j.log=[]});
+  return x;
+}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.settings)return s}catch(e){}return mem}
+function setSync(t){var e=document.getElementById('sync');if(e)e.textContent=t}
+function pushCloud(){
+  if(!cloud)return;if(cloudBusy){cloudDirty=true;return}
+  cloudBusy=true;cloudDirty=false;setSync('שומר…');
+  cloud.set(JSON.parse(JSON.stringify(S))).then(function(){setSync('נשמר בחשבון Claude שלך')},function(){setSync('השמירה בחשבון נכשלה. הנתונים שמורים במכשיר הזה בלבד.')}).then(function(){cloudBusy=false;if(cloudDirty)pushCloud()});
+}
+function save(){if(CUSTOMER)return;touched=true;S.at=Date.now();mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloud){clearTimeout(cloudTimer);cloudTimer=setTimeout(pushCloud,1500)}}
+var CUSTOMER=false;
+var S=normalize(load());
+if(!S.numReset1){S.settings.nextNo=1;S.numReset1=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function initCloud(){
+  if(!CLOUD||!window.claude||!window.claude.use){setSync('הנתונים נשמרים במכשיר הזה בלבד');return}
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+    var db=r[0],user=r[1];if(!db||!user)return null;
+    return user.id().then(function(uid){if(!uid)return null;var ref=db.doc('data/users/'+uid+'/state');return ref.get().then(function(snap){return{ref:ref,snap:snap}})});
+  }).then(function(x){
+    if(!x){setSync('הנתונים נשמרים במכשיר הזה בלבד');return}
+    cloud=x.ref;
+    var remote=x.snap.exists?x.snap.data():null,localN=S.jobs.length+S.certs.length;
+    if(remote&&remote.settings&&!touched&&((remote.at||0)>(S.at||0)||!localN)){
+      S=normalize(JSON.parse(JSON.stringify(remote)));mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      setSync('נשמר בחשבון Claude שלך');render();
+    }else if(localN||touched){pushCloud()}else setSync('נשמר בחשבון Claude שלך');
+  },function(){setSync('הנתונים נשמרים במכשיר הזה בלבד')});
+}
+var V={name:'list',kind:'quote',id:null};
+function $(q,r){return (r||document).querySelector(q)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(d){if(!d)return'';var p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d}
+function lines(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function job(id){return S.jobs.filter(function(j){return j.id===id})[0]}
+function addLog(j,text){j.log.unshift({t:today(),text:text})}
+function daysSince(d){return Math.floor((new Date(today())-new Date(d))/864e5)}
+function status(j,kind){
+  if(kind==='cert'){
+    if(j.certSentAt)return{t:'נשלחה ללקוח',c:'done'};
+    if(j.c.date){
+      if(j.surveyAt)return{t:'סקר התקבל – לשלוח תעודה',c:'due'};
+      var n=daysSince(j.c.date);
+      return n>=7?{t:'עברו 7 ימים – לשלוח תעודה',c:'due'}:{t:'ממתין לסקר (עוד '+(7-n)+' ימים)',c:''};
+    }
+    return{t:'טיוטה',c:''};
+  }
+  return j.approvedAt?{t:'אושרה',c:'done'}:j.sentAt?{t:'נשלחה – ממתין לאישור',c:''}:{t:'טיוטה',c:''};
+}
+function b64e(str){var b=new TextEncoder().encode(str),t='';for(var i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');var bin=atob(t),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
+function custLink(j){
+  var st=S.settings,o={n:j.no,q:{},s:{}},keys=['name','taxId','phone','address','email','date','brand','amp','desc','price','note'];
+  keys.forEach(function(k){if(j.q[k])o.q[k]=j.q[k]});o.q.items=j.q.items.filter(function(i){return i.on}).map(function(i){return i.t});
+  if(JSON.stringify(st.biz)!==JSON.stringify(DEF.biz))o.s.biz=st.biz;if(st.installer.name!==DEF.installer.name)o.s.inst=st.installer.name;
+  if(st.terms!==DEF.terms)o.s.terms=st.terms;
+  return location.href.split('#')[0]+'#q='+b64e(JSON.stringify(o));
+}
+function readCust(){
+  try{var h=location.hash||'';if(h.indexOf('#q=')!==0)return null;var o=JSON.parse(b64d(h.slice(3)));if(!o||!o.q)return null;
+    var st=S.settings;if(o.s&&o.s.biz)st.biz=o.s.biz;if(o.s&&o.s.inst)st.installer.name=String(o.s.inst);if(o.s&&o.s.terms)st.terms=String(o.s.terms);
+    var q=o.q;q.items=(Array.isArray(q.items)?q.items:[]).map(function(t){return{t:String(t),on:true}});['name','taxId','phone','address','email','date','brand','amp','desc','price','note'].forEach(function(k){q[k]=q[k]==null?'':String(q[k])});q.signer=q.name;q.sig='';q.signedAt='';
+    return{id:'cust',no:String(o.n==null?'':o.n).replace(/[^0-9A-Za-z-]/g,''),q:q,log:[]};
+  }catch(e){return null}
+}
+function guestOnClaude(){return hostedOnClaude()&&!CLOUD} // קישור פתוח ב-Claude: הורדת קבצים והדפסה חסומות לאורחים
+function hostedOnClaude(){return /claude/i.test(location.hostname)||!!window.claude}
+function surveyLink(){var u=S.settings.surveyUrl||'',p=String(S.settings.biz.phone||'').replace(/\D/g,'');if(p.charAt(0)==='0')p='972'+p.slice(1);return u+(p&&u.indexOf('#')<0?'#p='+p:'')}
+function waLink(phone,text){var p=String(phone||'').replace(/\D/g,'');if(p.charAt(0)==='0')p='972'+p.slice(1);return'https://wa.me/'+p+'?text='+encodeURIComponent(text)}
+var NAMES={quote:{many:'הצעות מחיר',one:'הצעת מחיר',nw:'הצעה חדשה',no:'הצעה'},cert:{many:'תעודות התקנה',one:'תעודת התקנה',nw:'תעודה חדשה',no:'תעודה'}};
+function coll(kind){return kind==='cert'?S.certs:S.jobs}
+function nav(){
+  var items=[['quote',NAMES.quote.many],['orders','ספר הזמנות']];if(!QUOTE_ONLY){items.push(['cert',NAMES.cert.many]);items.push(['surveys','סקרים'])}items.push(['settings','הגדרות']);
+  $('#nav').innerHTML=items.map(function(i){var page=V.name==='settings'||V.name==='orders'||V.name==='surveys'?V.name:V.kind;return'<button type="button" data-go="'+i[0]+'" aria-current="'+(page===i[0])+'">'+i[1]+'</button>'}).join('');
+}
+function orderOf(j){return S.orders.filter(function(o){return o.quoteId===j.id&&!o.cancelled})[0]}
+function addOrder(j){
+  if(orderOf(j))return;var st=S.settings,o={no:Number(st.nextOrderNo)||1,date:today(),name:j.q.name||'',address:j.q.address||'',desc:(j.q.brand===NOCH?'התקנת עמדת טעינה של הלקוח ':'אספקה והתקנת עמדת טעינה '+(j.q.brand||'')+' ')+(j.q.amp||'')+'A, לפי הצעת מחיר מס׳ '+j.no,quoteNo:j.no,quoteId:j.id,cancelled:''};
+  st.nextOrderNo=o.no+1;S.orders.push(o);addLog(j,'נרשמה בספר ההזמנות: הזמנה מס׳ '+o.no);
+}
+function cancelOrder(j){var o=orderOf(j);if(o){o.cancelled=today();addLog(j,'הזמנה מס׳ '+o.no+' סומנה כמבוטלת בספר ההזמנות')}}
+function orderRows(list){return list.map(function(o){return'<tr'+(o.cancelled?' class="cx"':'')+'><td>'+o.no+'</td><td>'+fmt(o.date)+'</td><td>'+esc(o.name)+(o.address?'<br>'+esc(o.address):'')+'</td><td>'+esc(o.desc)+(o.cancelled?'<br><b>בוטלה ב-'+fmt(o.cancelled)+'</b>':'')+'</td></tr>'}).join('')}
+function orderTable(list){return'<table class="ot"><thead><tr><th>מס׳ הזמנה</th><th>תאריך קבלה</th><th>שם המזמין ומענו</th><th>תיאור השירות</th></tr></thead><tbody>'+orderRows(list)+'</tbody></table>'}
+function orderPages(){var per=14,out=[],n=Math.max(1,Math.ceil(S.orders.length/per));
+  for(var i=0;i<n;i++)out.push('<div class="doc">'+head()+'<div class="dbody"><h3>ספר הזמנות</h3><div class="meta"><span>הופק ב-'+fmt(today())+'</span><span>עמוד '+(i+1)+' מתוך '+n+'</span></div>'+orderTable(S.orders.slice(i*per,(i+1)*per))+'</div></div>');
+  return out}
+function viewOrders(){
+  var h='<div class="card noprint"><h2>ספר הזמנות</h2><p class="hint" style="margin-top:0">הצעה שסומנה "הלקוח אישר" נרשמת כאן אוטומטית, עם מספר הזמנה ותאריך הקבלה. רשומה אינה נמחקת: ביטול אישור מסמן אותה כמבוטלת.</p>'
+  +(S.orders.length?'<div class="row">'+(guestOnClaude()?'<button class="btn" type="button" data-img="orders">הצג כתמונה לשיתוף</button>':'<button class="btn" type="button" data-opdf="1">שמור / שלח PDF</button>'+(hostedOnClaude()?'':'<button class="btn alt" type="button" data-print="1">הדפס</button>'))+'</div>':'')+'<p class="hint" id="ph"></p><div id="imgs"></div></div>';
+  if(!S.orders.length)return h+'<div class="card empty">עדיין אין הזמנות. הזמנה נוצרת כשמסמנים בהצעת מחיר "הלקוח אישר".</div>';
+  return h+'<div class="card noprint" style="overflow-x:auto">'+orderTable(S.orders.slice().reverse())+'</div><div class="printonly">'+orderPages().join('')+'</div>';
+}
+function field(label,name,val,type,cls){return'<label class="'+(cls||'')+'">'+label+'<input name="'+name+'" type="'+(type||'text')+'" value="'+esc(val)+'"'+(type==='number'?' inputmode="decimal" step="any"':'')+'></label>'}
+function area(label,name,val,cls){return'<label class="'+(cls||'full')+'">'+label+'<textarea name="'+name+'">'+esc(val)+'</textarea></label>'}
+function yearRoll(){var st=S.settings,yy=new Date().getFullYear()%100;if(st.yearly!=='no'&&Math.floor(Number(st.nextNo)/1000)<yy)st.nextNo=yy*1000+1;if(st.yearly!=='no'&&Math.floor(Number(st.nextCertNo)/1000)<yy)st.nextCertNo=yy*1000+1}
+function newDraft(kind){yearRoll();var st=S.settings,amp=lines(st.amps)[0],brand=lines(st.brands)[0];
+  if(kind==='cert')return{id:'draft',no:st.nextCertNo,q:{name:'',taxId:'',address:'',phone:'',brand:brand},c:{date:today(),cable:st.cable,model:'',serial:'',route:'',breaker:'',charge:'',car:'',feed:'',zs:'',tms:'',ma:'',ring:st.ring},surveyAt:'',certSentAt:'',from:'',log:[]};
+  return{id:'draft',no:st.nextNo,q:{name:'',taxId:'',phone:'',address:'',email:'',date:today(),brand:brand,amp:amp,desc:'',items:itemsFrom(st.includes),price:'',note:st.note},sentAt:'',approvedAt:'',log:[]}}
+function cur(){if(V.id==='draft')return V.draft;if(!V.id)return null;return coll(V.kind).filter(function(j){return j.id===V.id})[0]||null}
+function viewList(kind){
+  var N=NAMES[kind],list=coll(kind);
+  var h='<div class="row" style="margin-top:10px"><button class="btn" type="button" data-new="'+kind+'">'+N.nw+'</button></div>';
+  if(!S.settings.biz.phone)h+='<div class="warnbox"><b>הגדרה ראשונה:</b> פרטי העסק עדיין לא הוזנו, ולכן הכותרת של המסמכים חסרה. <button type="button" class="lnk" data-go="settings">להגדרות</button> ← טוענים את קובץ פרטי העסק שקיבלתם, או ממלאים ידנית.</div>';
+  if(S.jobs.length+S.certs.length>0&&(!S.lastBackup||daysSince(S.lastBackup)>=7))h+='<div class="warnbox">'+(S.lastBackup?'עבר שבוע מאז הגיבוי האחרון.':'עדיין לא בוצע גיבוי.')+' '+(guestOnClaude()?'<button type="button" class="lnk" data-go="settings">לגיבוי</button>':'<button type="button" class="btn" data-bk="file" style="margin-inline-start:6px">גבה עכשיו</button>')+' <span id="bh" role="status"></span></div>';
+  if(!list.length)return h+'<div class="card empty">אין עדיין '+N.many+'.</div>';
+  return h+list.map(function(j){var s=status(j,kind),sub=kind==='cert'?(esc(j.q.brand)+(j.c.date?' · הותקן '+fmt(j.c.date):'')):(esc(j.q.brand)+' '+esc(j.q.amp)+'A · '+fmt(j.q.date));
+    return'<button type="button" class="job" data-open="'+j.id+'"><div><b>'+esc(j.q.name||'ללא שם')+'</b><span>'+N.no+' '+j.no+' · '+sub+'</span></div><span class="tag '+s.c+'">'+s.t+'</span></button>'}).join('');
+}
+function mark(j,k,off,on){return'<button class="btn alt" type="button" data-mark="'+k+'">'+(j[k]?on+' '+fmt(j[k]):off)+'</button>'}
+function viewJob(j){
+  var kind=V.kind,N=NAMES[kind],s=status(j,kind),st=S.settings,h;
+  h='<div class="card"><h2>'+esc(j.q.name||'ללא שם')+' · '+N.no+' '+j.no+'</h2><span class="tag '+s.c+'">'+s.t+'</span>'
+  +'<div class="row"><button class="btn" type="button" data-doc="1">פתח את '+N.one+'</button></div><p class="hint">ממלאים ומתקנים ישירות על המסמך.</p></div>';
+  if(kind==='quote'){
+    var msgQ='שלום '+j.q.name+', מצורפת הצעת מחיר מס׳ '+j.no+' מ'+st.biz.name+'. לאישור יש להשיב: ההצעה מאושרת.';
+    h+='<div class="card"><h2>שליחה ואישור</h2><div class="row" style="margin-top:0"><a class="btn alt" target="_blank" rel="noopener" href="'+esc(waLink(j.q.phone,msgQ))+'">הודעת ווטסאפ להצעה</a></div>'
+    +'<div class="row">'+mark(j,'sentAt','סמן: ההצעה נשלחה','נשלחה ב-')+mark(j,'approvedAt','סמן: הלקוח אישר','אושרה ב-')+'</div>'+(orderOf(j)?'<p class="hint">נרשמה בספר ההזמנות: הזמנה מס׳ '+orderOf(j).no+'.</p>':'<p class="hint">סימון "הלקוח אישר" רושם את ההצעה בספר ההזמנות.</p>')+'</div>';
+    h+='<div class="card"><h2>חתימת הלקוח מרחוק</h2>';
+    if(hostedOnClaude())h+='<p class="hint" style="margin-top:0">קישור לחתימה מרחוק יפעל רק כשהכלי יושב בכתובת משלו. בקישור הנוכחי הוא אינו זמין. אפשר להחתים את הלקוח על המסך, בתחתית הצעת המחיר.</p>';
+    else{var link=custLink(j),msgL='שלום '+j.q.name+', זו הצעת מחיר מס׳ '+j.no+' מ'+st.biz.name+'. לצפייה, חתימה ואישור: '+link;
+      h+='<p class="hint" style="margin-top:0">הלקוח פותח את הקישור, רואה את ההצעה, חותם באצבע ושולח אליך את ההצעה החתומה.</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="'+esc(waLink(j.q.phone,msgL))+'">שלח ללקוח קישור לחתימה</a><button class="btn alt" type="button" data-copylink="1">העתק קישור</button></div><p class="hint" id="lh" role="status"></p>'}
+    h+='</div>';
+  }else{
+    var msgS='שלום '+j.q.name+', תודה שבחרת ב'+st.biz.name+'. נשמח אם תמלא/י סקר קצר: '+surveyLink();
+    var msgC='שלום '+j.q.name+', מצורף אישור התקנת עמדת הטעינה מ'+st.biz.name+'.';
+    h+='<div class="card"><h2>סקר ושליחת התעודה</h2>'+(st.surveyUrl?'':'<p class="hint" style="margin-top:0">עדיין לא הוגדר קישור לסקר (במסך ההגדרות).</p>')
+    +'<div class="row"><a class="btn alt" target="_blank" rel="noopener" href="'+esc(waLink(j.q.phone,msgS))+'">שלח סקר בווטסאפ</a>'+mark(j,'surveyAt','סמן: סקר התקבל','סקר התקבל ב-')+'</div>'
+    +'<div class="row"><a class="btn alt" target="_blank" rel="noopener" href="'+esc(waLink(j.q.phone,msgC))+'">הודעת ווטסאפ לתעודה</a>'+mark(j,'certSentAt','סמן: התעודה נשלחה','נשלחה ב-')+'</div>'
+    +'<p class="hint">התעודה נשלחת אחרי קבלת הסקר, או 7 ימים אחרי ההתקנה אם אין סקר.</p></div>';
+  }
+  h+='<div class="card"><h2>יומן</h2><form id="lf" class="row" style="margin-top:0"><label style="flex:1;min-width:200px">הערה ליומן<input name="text"></label><button class="btn alt" type="submit" style="align-self:flex-end">הוסף</button></form>'
+  +'<ul class="log" style="margin-top:10px">'+j.log.map(function(l){return'<li><time>'+fmt(l.t)+'</time>'+esc(l.text)+'</li>'}).join('')+'</ul>'
+  +'<div class="row"><button class="btn warn" type="button" data-del="1">מחק</button></div></div>';
+  return h;
+}
+function head(){
+  var b=S.settings.biz;
+  return'<div class="dhead"><div class="brand"><svg width="74" height="74" viewBox="0 0 120 120" role="img" aria-label="סמל העסק"><circle cx="60" cy="60" r="56" fill="#F5B301"></circle><path d="M68 12 L32 66 H55 L49 108 L88 50 H64 Z" fill="#1A4590"></path></svg>'
+  +'<div><div class="n1">הנדסת חשמל</div><div class="n2">נור</div><div class="n3">'+esc(b.tagline)+'</div></div></div>'
+  +'<div class="info">'+(b.address?'<div><b>כתובת: </b>'+esc(b.address)+'</div>':'')+(b.phone?'<div><b>טלפון: </b><span class="ltr">'+esc(b.phone)+'</span></div>':'')+(b.vat?'<div><b>ח.פ. / ע.מ.: </b><span class="ltr">'+esc(b.vat)+'</span></div>':'')+(b.email1?'<div><b>דוא״ל: </b><span class="ltr">'+esc(b.email1)+'</span></div>':'')+(b.email2?'<div><b>דוא״ל: </b><span class="ltr">'+esc(b.email2)+'</span></div>':'')+'</div></div><div class="bar1"></div><div class="bar2"></div>';
+}
+var UNIT={route:'מטר',breaker:'A',charge:'A',zs:'Ω',tms:'ms',ma:'mA',amp:'A'};
+var AREAS={desc:1,note:1};
+function incP(j){return j.q.items.filter(function(i){return i.on}).map(function(i){return'<li>'+esc(i.t)+'</li>'}).join('')}
+function INC(j){return'<div id="incw"><div class="scr">'+j.q.items.map(function(it,i){return'<label class="ck"><input type="checkbox" data-inc="'+i+'"'+(it.on?' checked':'')+'><span>'+esc(it.t)+'</span></label>'}).join('')+'<div class="addi"><input id="newinc" aria-label="סעיף נוסף" placeholder="סעיף נוסף"><button type="button" class="btn alt" data-addinc="1">הוסף</button></div></div><ul class="prn chk" id="incp">'+incP(j)+'</ul></div>'}
+function commit(j){if(j.id!=='draft')return;var st=S.settings,k=V.kind==='cert'?'nextCertNo':'nextNo';j.id='j'+Date.now()+Math.random().toString(36).slice(2,6);st[k]=Number(st[k])+1;coll(V.kind).unshift(j);addLog(j,'נוצרה '+NAMES[V.kind].one+' מס׳ '+j.no);V.id=j.id;V.draft=null;$('#tb').outerHTML=toolbar(j);zsCheck()}
+function P(j,o,k){var v=j[o][k];
+  if(AREAS[k])return lines(v).map(function(x){return'<li>'+esc(x)+'</li>'}).join('');
+  if(k==='date')return fmt(v);
+  if(k==='price')return v!==''&&!isNaN(v)?Number(v).toLocaleString('he-IL')+' ₪':'________ ₪';
+  if(v===''||v==null)return'';
+  if(k==='route')return esc(v)+' מטר';
+  if(UNIT[k])return'<span class="ltr">'+esc(v)+' '+UNIT[k]+'</span>';
+  if(k==='phone'||k==='cable'||k==='email'||k==='model'||k==='serial'||k==='taxId')return'<span class="ltr">'+esc(v)+'</span>';
+  return esc(v);
+}
+function F(j,o,k,label,type){var v=j[o][k],at=' class="ed scr" data-o="'+o+'" data-k="'+k+'" aria-label="'+esc(label)+'"',h;
+  if(AREAS[k])return'<textarea'+at+' placeholder="שורה לכל סעיף">'+esc(v)+'</textarea><ul class="prn" data-p="'+o+'.'+k+'">'+P(j,o,k)+'</ul>';
+  if(type==='brand'||type==='amp'||type==='feed'){var opts=lines(type==='brand'?S.settings.brands:type==='feed'?S.settings.feeds:S.settings.amps);if(opts.indexOf(String(v))<0)opts.unshift(String(v));
+    h='<select'+at+'>'+opts.map(function(x){return'<option value="'+esc(x)+'"'+(String(x)===String(v)?' selected':'')+'>'+(esc(x)||'בחר…')+(type==='amp'?'A':'')+'</option>'}).join('')+'</select>'}
+  else h='<input'+at+' type="'+(type||'text')+'" value="'+esc(v)+'"'+(type==='number'?' inputmode="decimal" step="any"':'')+(UNIT[k]&&type==='number'?' placeholder="'+UNIT[k]+'"':'')+(k==='taxId'?' inputmode="numeric" autocomplete="off"':'')+'>';
+  return h+'<span class="prn" data-p="'+o+'.'+k+'">'+P(j,o,k)+'</span>';
+}
+function R(j,o,k,label,type,opt){return'<tr'+(opt?' class="opt"':'')+'><td>'+label+'</td><td>'+F(j,o,k,label,type)+'</td></tr>'}
+function stamp(){var g=S.settings.sig;return g&&/^data:image\/(png|jpeg|webp);base64,/.test(g)?'<img src="'+g+'" alt="חתימה וחותמת">':''}
+function sigImg(j){return j.q.sig?'<img src="'+esc(j.q.sig)+'" alt="חתימת הלקוח">':''}
+function sigText(j){return j.q.sig&&j.q.signedAt?'נחתם דיגיטלית ב-'+esc(j.q.signedAt):''}
+function padHtml(){return'<canvas class="pad" id="pad" width="600" height="200" aria-label="משטח חתימה"></canvas><div class="row" style="margin-top:6px"><button type="button" class="btn alt" data-padclear="1">נקה חתימה</button></div>'}
+function nowText(){var d=new Date();function z(n){return('0'+n).slice(-2)}return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function initPad(){
+  var c=document.getElementById('pad'),j=cur();if(!c||!j||c._on)return;c._on=true;
+  var x=c.getContext('2d'),down=false,moved=false;x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14294B';
+  if(j.q.sig){var im=new Image();im.onload=function(){x.drawImage(im,0,0,c.width,c.height)};im.src=j.q.sig}
+  function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+  c.addEventListener('pointerdown',function(e){down=true;moved=false;var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);try{c.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()});
+  c.addEventListener('pointermove',function(e){if(!down)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();moved=true;e.preventDefault()});
+  function up(){if(!down)return;down=false;if(!moved)return;j.q.sig=c.toDataURL('image/png');j.q.signedAt=nowText();sigChanged(j)}
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('pointerleave',up);
+}
+function sigChanged(j){if(!CUSTOMER)commit(j);ready=null;save();var a=$('#sgp'),b=$('#sgt');if(a)a.innerHTML=sigImg(j);if(b)b.textContent=sigText(j);if(CUSTOMER)custState()}
+function docQuote(j){
+  var st=S.settings;
+  return'<div class="doc">'+head()+'<div class="dbody"><h3>הצעת מחיר – התקנת עמדת טעינה</h3>'
+  +'<div class="meta"><span>הצעה מס׳ '+j.no+'</span><span>תאריך: '+F(j,'q','date','תאריך','date')+'</span></div>'
+  +'<table>'+R(j,'q','name','לכבוד')+R(j,'q','taxId','ח.פ. / ת.ז.','text',1)+R(j,'q','phone','טלפון','tel')+R(j,'q','address','כתובת ההתקנה')+R(j,'q','email','דוא״ל','email',1)
+  +'<tr><td>עמדת טעינה</td><td><div class="two">'+F(j,'q','brand','עמדת טעינה','brand')+'<span class="prn">, </span>'+F(j,'q','amp','זרם','amp')+'</div></td></tr></table>'
+  +'<h4>תיאור ההתקנה / העבודה</h4>'+F(j,'q','desc','תיאור ההתקנה')
+  +'<h4>ההתקנה כוללת</h4>'+INC(j)
+  +'<h4>הערות</h4>'+F(j,'q','note','הערות')
+  +'<div class="price"><span>סה״כ מחיר</span><span class="pr">'+F(j,'q','price','מחיר לפני מע״מ','number')+'<span> לפני מע״מ</span></span></div>'
+  +'<h4>אחריות ותנאים</h4><ul>'+lines(st.terms).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+  +'<p style="margin:3.5mm 0 0;font-weight:600">'+esc(st.approve)+'</p>'
+  +'<div class="sign"><div><i class="st">'+esc(st.biz.name)+'</i>הספק</div><div><i><span data-p="q.signer">'+esc(j.q.signer||j.q.name||'')+'</span></i>שם הלקוח</div><div><i class="sg" id="sgp">'+sigImg(j)+'</i>חתימת הלקוח</div></div>'
+  +'<p class="signed" id="sgt">'+sigText(j)+'</p>'
+  
+  +'</div></div>';
+}
+function docCert(j){
+  var st=S.settings;
+  function r(a,b){return'<tr><td>'+a+'</td><td>'+b+'</td></tr>'}
+  return'<div class="doc">'+head()+'<div class="dbody"><h3>אישור התקנת עמדת טעינה</h3>'
+  +'<div class="meta"><span>תעודה מס׳ '+j.no+'</span><span>התקנת עמדת טעינה לפי דרישות חוק ותקנות החשמל</span></div>'
+  +'<h4>פרטי הלקוח</h4><table>'+R(j,'q','name','שם הלקוח')+R(j,'q','taxId','ח.פ. / ת.ז.','text',1)+R(j,'q','address','כתובת ההתקנה')+'</table>'
+  +'<h4>פרטי ההתקנה</h4><table>'+r('מס׳ רישיון החשמלאי המתקין','<span class="ltr">'+esc(st.installer.license)+'</span>')+r('סוג רישיון',esc(st.installer.licType))
+  +R(j,'c','cable','סוג הכבל')+R(j,'c','route','אורך התוואי','number')+R(j,'c','breaker','זרם המפסק','number')+R(j,'c','charge','זרם הטעינה','number')+R(j,'c','car','סוג רכב')+R(j,'q','brand','עמדת טעינה של','brand')+R(j,'c','model','דגם העמדה')+R(j,'c','serial','מספר סידורי')+R(j,'c','feed','העמדה מוזנת מ-','feed')+'</table>'
+  +'<h4>בדיקות ההתקנה</h4><table>'+R(j,'c','zs','בדיקת הארקה (<span class="ltr">Zs</span>)','number')+R(j,'c','tms','בדיקת פחת – זמן ניתוק','number')+R(j,'c','ma','בדיקת פחת – זרם ניתוק','number')+R(j,'c','ring','טבעת זליגה')+'</table>'
+  +'<div class="sign"><div><i>'+F(j,'c','date','תאריך ההתקנה','date')+'</i>תאריך ההתקנה</div><div><i>'+esc(st.installer.name)+'</i>שם המתקין</div><div><i class="st">'+stamp()+'</i>חתימה וחותמת המתקין</div></div>'
+  +'</div></div>';
+}
+function toolbar(j){
+  var draft=j.id==='draft',kind=V.kind,N=NAMES[kind],st=S.settings,sx=draft?null:status(j,kind),onC=hostedOnClaude();
+  var pdfB=guestOnClaude()?'<button class="btn" type="button" data-img="1">הצג כתמונה לשיתוף</button>':'<button class="btn" type="button" data-pdf="1">שמור / שלח PDF</button>';
+  var h='<div class="card noprint" id="tb"><p class="stp"><b>1</b>ממלאים את ה'+N.no+' על המסמך למטה. הכול נשמר אוטומטית.'+(sx?' <span class="tag '+sx.c+'">'+sx.t+'</span>':'')+'</p>';
+  if(kind==='cert'&&S.jobs.length)h+='<label style="margin:6px 0 4px">שליפת פרטי לקוח מהצעת מחיר (לא חובה)<select data-pull="1"><option value="">בחר הצעה…</option>'+S.jobs.map(function(q){return'<option value="'+q.id+'">'+q.no+' · '+esc(q.q.name||'ללא שם')+'</option>'}).join('')+'</select></label>';
+  if(draft)h+='<p class="hint">כפתורי השליחה יופיעו אחרי ההקלדה הראשונה במסמך.</p>';
+  else if(kind==='quote'){
+    h+='<p class="stp"><b>2</b>שולחים ללקוח'+(j.sentAt?' <span class="tag done">נשלחה ב-'+fmt(j.sentAt)+'</span>':'')+'</p><div class="row" style="margin-top:0">'+(onC?pdfB:'<button class="btn" type="button" data-sendq="1">שלח ללקוח לחתימה (ווטסאפ)</button>')+'</div>'
+    +(onC?'':'<p class="hint">הלקוח מקבל קישור, רואה את ההצעה, חותם באצבע ומחזיר אותה חתומה.</p>')
+    +'<p class="stp"><b>3</b>כשהלקוח אישר</p><div class="row" style="margin-top:0">'+mark(j,'approvedAt','הלקוח אישר','אושרה ב-')+'</div><p class="hint">'+(orderOf(j)?'נרשמה בספר ההזמנות: הזמנה מס׳ '+orderOf(j).no+'. לחיצה נוספת מבטלת את האישור.':'הלחיצה רושמת את ההצעה בספר ההזמנות.')+'</p>';
+  }else{
+    h+='<p class="stp"><b>2</b>שולחים סקר ללקוח'+(j.surveyAt?' <span class="tag done">סקר התקבל ב-'+fmt(j.surveyAt)+'</span>':'')+'</p><div class="row" style="margin-top:0"><button class="btn" type="button" data-sends="1">שלח סקר (ווטסאפ)</button></div>'
+    +'<p class="stp"><b>3</b>שולחים את התעודה'+(j.certSentAt?' <span class="tag done">נשלחה ב-'+fmt(j.certSentAt)+'</span>':'')+'</p><div class="row" style="margin-top:0">'+pdfB+'</div><p class="hint">התעודה נשלחת אחרי קבלת הסקר, או 7 ימים אחרי ההתקנה אם אין סקר.</p>';
+  }
+  h+='<p class="hint" id="ph" role="status"></p><p class="hint" id="lh" role="status"></p><div id="zw"></div><div id="imgs"></div>';
+  if(!draft){
+    h+='<details class="more"><summary>עוד פעולות</summary><div class="row">'
+    +(kind==='quote'&&!onC?'<button class="btn alt" type="button" data-pdf="1">שמור / שלח PDF</button><button class="btn alt" type="button" data-copylink="1">העתק קישור לחתימה</button>':'')
+    +(onC?'':'<button class="btn alt" type="button" data-print="1">הדפס</button>')
+    +(kind==='quote'?mark(j,'sentAt','סמן: נשלחה','נשלחה ב-'):mark(j,'surveyAt','סמן: סקר התקבל','סקר התקבל ב-')+mark(j,'certSentAt','סמן: התעודה נשלחה','נשלחה ב-'))
+    +'</div><form id="lf" class="row"><label style="flex:1;min-width:200px">הערה ליומן<input name="text"></label><button class="btn alt" type="submit" style="align-self:flex-end">הוסף</button></form>'
+    +'<ul class="log" style="margin-top:10px">'+j.log.map(function(l){return'<li><time>'+fmt(l.t)+'</time>'+esc(l.text)+'</li>'}).join('')+'</ul>'
+    +'<div class="row"><button class="btn warn" type="button" data-del="1">מחק את ה'+N.no+'</button></div></details>';
+  }
+  return h+'</div>';
+}
+function showImgs(btn,j,kind){
+  var box=$('#imgs'),p=$('#ph');
+  function put(){box.innerHTML='<p class="hint" style="margin:10px 0 6px"><b>לחיצה ארוכה על התמונה</b>, ואז "שיתוף" או "שמירה". משם שולחים בווטסאפ או במייל.</p>'+lastImgs.map(function(u){return'<img src="'+u+'" alt="המסמך כתמונה" style="display:block;width:100%;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">'}).join('');btn.disabled=false;btn.textContent='הצג כתמונה לשיתוף';if(p)p.textContent='המסמך מוצג כתמונה מתחת לכפתורים.'}
+  btn.disabled=true;btn.textContent='מכין תמונה…';
+  makePdf(j,kind||V.kind).then(put,function(){btn.disabled=false;btn.textContent='הצג כתמונה לשיתוף';if(p)p.textContent='הכנת התמונה נכשלה. בדקו שיש חיבור לאינטרנט ונסו שוב.'});
+}
+function viewDoc(j){return toolbar(j)+'<div class="docwrap" id="dw">'+(V.kind==='cert'?docCert(j):docQuote(j))+'</div>'}
+function custState(){var j=V.draft,b=$('#cgo'),n=$('#cname');if(!b||!j)return;j.q.signer=n?n.value.trim():j.q.signer;var ok=!!(j.q.signer&&j.q.sig);b.disabled=!ok;var ph=$('#ph');if(ph&&!ready)ph.textContent=ok?'אפשר לשלוח.':'הכפתור יופעל אחרי שם וחתימה.';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p="q.signer"]'),function(x){x.textContent=j.q.signer});
+  var w=$('#cwa');if(w){var price=j.q.price!==''&&!isNaN(j.q.price)?' על סך '+Number(j.q.price).toLocaleString('he-IL')+' ₪ לפני מע״מ':'';w.href=waLink(S.settings.biz.phone,'אני, '+(j.q.signer||'')+', מאשר/ת את הצעת מחיר מס׳ '+j.no+price+'. חתמתי על ההצעה ב-'+(j.q.signedAt||nowText())+'.')}}
+function viewCustomer(j){
+  return'<div class="card noprint"><h2>הצעת מחיר מס׳ '+esc(j.no)+'</h2><p class="hint" style="margin-top:0">זו הצעת המחיר שנשלחה אליך מ'+esc(S.settings.biz.name)+'. לאישור: כתבו את שמכם, חתמו באצבע, ולחצו על הכפתור.</p></div>'
+  +'<div class="docwrap ro" id="dw">'+docQuote(j)+'</div>'
+  +'<div class="card noprint"><h2>אישור וחתימה</h2><label>שם החותם<input id="cname" value="'+esc(j.q.signer)+'" autocomplete="name"></label><p class="hint">חתימה:</p>'+padHtml()
+  +'<div class="row"><button class="btn" type="button" id="cgo" data-csend="1" disabled>אשר ושלח את ההצעה החתומה</button></div><p class="hint" id="ph" role="status">הכפתור יופעל אחרי שם וחתימה.</p>'
+  +'<div class="row" id="cwr" style="display:none"><a class="btn alt" id="cwa" target="_blank" rel="noopener" href="#">שלח גם הודעת אישור בווטסאפ</a></div></div>';
+}
+var SVQ=['השירות','יחס ואדיבות','מקצועיות','איכות המוצרים','מגוון המוצרים','חוויית הקנייה','עמידה בזמנים','ניקיון וסדר','הסבר על השימוש'];
+function parseSurvey(text){
+  var a=[null,null,null,null,null,null,null,null,null],rec='',note='',pub='',n=0,inNote=false;
+  String(text||'').split('\n').forEach(function(ln){
+    var m=ln.match(/^\s*(\d{1,2})\.\s*[^:]*:\s*(.*)$/),v;
+    if(m){inNote=false;var i=Number(m[1]);v=m[2].trim();if(i>=1&&i<=9){n++;if(/^[1-5]$/.test(v))a[i-1]=Number(v)}else if(i===10){n++;if(v==='כן'||v==='אולי'||v==='לא')rec=v}return}
+    if(/^\s*הערות:/.test(ln)){inNote=true;note=ln.replace(/^\s*הערות:\s*/,'');return}
+    if(/^\s*פרסום:/.test(ln)){inNote=false;pub=ln.replace(/^\s*פרסום:\s*/,'').trim();return}
+    if(inNote)note+='\n'+ln;
+  });
+  return n>=5?{a:a,rec:rec,note:note.trim(),pub:pub}:null;
+}
+function svAvg(r){var v=r.a.filter(function(x){return x!=null});return v.length?v.reduce(function(p,c){return p+c},0)/v.length:null}
+function viewSurveys(){
+  var p=V.svp||'all',now=today(),list=S.surveys.filter(function(r){return p==='all'||(p==='year'&&r.date.slice(0,4)===now.slice(0,4))||(p==='month'&&r.date.slice(0,7)===now.slice(0,7))});
+  var h='<div class="card noprint"><h2>קליטת סקר</h2><p class="hint" style="margin-top:0">מעתיקים את הודעת הסקר שהתקבלה בווטסאפ, מדביקים כאן ולוחצים "קלוט סקר".</p><label>הודעת הסקר<textarea id="svt" style="min-height:110px"></textarea></label><label style="margin-top:8px">שם הלקוח (לא חובה)<input id="svn" type="text"></label><div class="row"><button class="btn" type="button" data-sv="1">קלוט סקר</button></div><p class="hint" id="svh" role="status"></p></div>';
+  if(!S.surveys.length)return h+'<div class="card empty">עדיין לא נקלטו סקרים.</div>';
+  h+='<div class="card"><h2>ריכוז תשובות</h2><label>תקופה<select id="svp"><option value="all"'+(p==='all'?' selected':'')+'>הכול</option><option value="year"'+(p==='year'?' selected':'')+'>השנה</option><option value="month"'+(p==='month'?' selected':'')+'>החודש</option></select></label>';
+  if(!list.length)return h+'<p class="hint">אין סקרים בתקופה הזו.</p></div>';
+  var all=[],rows=SVQ.map(function(q,i){var v=list.map(function(r){return r.a[i]}).filter(function(x){return x!=null});all=all.concat(v);var low=v.filter(function(x){return x<=2}).length;
+    return'<tr><td>'+(i+1)+'. '+q+'</td><td><b>'+(v.length?(v.reduce(function(x,y){return x+y},0)/v.length).toFixed(1):'–')+'</b></td><td>'+v.length+'</td><td'+(low?' style="color:#b3261e;font-weight:700"':'')+'>'+low+'</td></tr>'}).join('');
+  var rc={'כן':0,'אולי':0,'לא':0};list.forEach(function(r){if(rc[r.rec]!==undefined)rc[r.rec]++});var rt=rc['כן']+rc['אולי']+rc['לא'];
+  h+='<p style="margin:12px 0 8px;font-size:17px">סקרים: <b>'+list.length+'</b> · ציון כללי: <b>'+(all.length?(all.reduce(function(x,y){return x+y},0)/all.length).toFixed(1):'–')+'</b> מתוך 5'+(rt?' · ממליצים: <b>'+Math.round(rc['כן']*100/rt)+'%</b> (כן '+rc['כן']+', אולי '+rc['אולי']+', לא '+rc['לא']+')':'')+'</p>'
+  +'<div style="overflow-x:auto"><table class="ot"><thead><tr><th>שאלה</th><th>ממוצע</th><th>ענו</th><th>ציון 1–2</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">"לא רלוונטי" ושאלות שלא נענו אינם נכללים בממוצע.</p></div>';
+  h+='<div class="card"><h2>הסקרים שנקלטו</h2><div style="overflow-x:auto"><table class="ot"><thead><tr><th>תאריך</th><th>לקוח</th><th>ממוצע</th><th>ממליץ</th><th>פרסום</th><th>הערות</th><th></th></tr></thead><tbody>'
+  +list.slice().reverse().map(function(r){var av=svAvg(r),low=r.a.some(function(x){return x!=null&&x<=2})||r.rec==='לא';
+    return'<tr><td>'+fmt(r.date)+'</td><td>'+esc(r.name||'–')+'</td><td'+(low?' style="color:#b3261e;font-weight:700"':'')+'>'+(av==null?'–':av.toFixed(1))+'</td><td>'+esc(r.rec||'–')+'</td><td>'+esc(r.pub||'לא סומן')+'</td><td>'+esc(r.note).replace(/\n/g,'<br>')+'</td><td><button type="button" class="lnk" data-svdel="'+r.id+'">מחק</button></td></tr>'}).join('')
+  +'</tbody></table></div><p class="hint">ציטוטים והערות מותר לפרסם רק מלקוחות שסימנו "כן" בעמודת הפרסום.</p></div>';
+  return h;
+}
+function viewSettings(){yearRoll();
+  var st=S.settings,b=st.biz,i=st.installer;
+  return'<form id="sf"><div class="card"><h2>פרטי העסק (מופיעים בכותרת)</h2><div class="grid">'
+  +field('שורת תיאור','b_tagline',b.tagline)+field('כתובת','b_address',b.address)+field('טלפון','b_phone',b.phone,'tel')+field('ח.פ. / ע.מ.','b_vat',b.vat)+field('דוא״ל 1','b_email1',b.email1,'email')+field('דוא״ל 2','b_email2',b.email2,'email')
+  +'</div></div><div class="card"><h2>החשמלאי המתקין</h2><div class="grid">'+field('שם','i_name',i.name)+(QUOTE_ONLY?'':field('מס׳ רישיון','i_license',i.license)+field('סוג רישיון','i_licType',i.licType))+field('מספר ההצעה הבאה','nextNo',st.nextNo,'number')+field('מספר ההזמנה הבאה (ספר הזמנות)','nextOrderNo',st.nextOrderNo,'number')+'<label>מספור שנתי (שנה + מספר רץ, למשל 26001)<select name="yearly"><option value="yes"'+(st.yearly!=='no'?' selected':'')+'>כן, סדרה חדשה בכל שנה</option><option value="no"'+(st.yearly==='no'?' selected':'')+'>לא, מספור רציף אחד</option></select></label>'+(QUOTE_ONLY?'':field('מספר התעודה הבאה','nextCertNo',st.nextCertNo,'number'))+'</div></div>'
+  +(!STAMP_UI?'':'<div class="card"><h2>חתימה וחותמת</h2><p class="hint" style="margin-top:0">התמונה מופיעה בתעודת ההתקנה בלבד, במשבצת חתימת המתקין. בהצעת המחיר מופיע רק שם העסק. היא נשמרת במכשיר הזה בלבד.</p><div id="sgv">'+(stamp()?'<div style="background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px;text-align:center">'+stamp().replace('<img ','<img style="max-height:110px;max-width:100%" ')+'</div>':'<p class="hint">עדיין לא נטענה חתימה.</p>')+'</div><label style="margin-top:10px">טעינת תמונה של חתימה וחותמת<input type="file" id="sgf" accept="image/png,image/jpeg,image/webp"></label>'+(stamp()?'<div class="row"><button class="btn warn" type="button" data-sgdel="1">הסר חתימה</button></div>':'')+'<p class="hint" id="sgh" role="status"></p></div>')
+  +'<div class="card"><h2>ברירות מחדל להצעה</h2><div class="grid">'+area('עמדות (שורה לכל עמדה)','brands',st.brands,' ')+area('זרמים באמפר (שורה לכל ערך)','amps',st.amps,' ')+area('ההתקנה כוללת (שורה שמתחילה במקף לא תסומן כברירת מחדל)','includes',st.includes)+area('הערה קבועה להצעה','note',st.note)+area('אחריות ותנאים','terms',st.terms)+field('שורת אישור ההצעה','approve',st.approve,'text','full')+(QUOTE_ONLY?'':area('העמדה מוזנת מ- (שורה לכל אפשרות)','feeds',st.feeds,' ')+field('סוג כבל ברירת מחדל','cable',st.cable)+field('טבעת זליגה','ring',st.ring)+field('קישור לסקר שביעות רצון','surveyUrl',st.surveyUrl,'url','full'))+'</div>'
+  +'<div class="row"><button class="btn" type="submit">שמור הגדרות</button></div><p class="hint" id="sh"></p></div></form>'
+  +'<div class="card"><h2>גיבוי</h2><p class="hint" style="margin-top:0">הנתונים נשמרים בדפדפן של המכשיר הזה. כדאי להוריד קובץ גיבוי פעם בשבוע ולשמור אותו במייל או בענן.'+(S.lastBackup?' גיבוי אחרון: '+fmt(S.lastBackup)+'.':'')+'</p>'+(guestOnClaude()?'':'<div class="row" style="margin-top:0"><button class="btn" type="button" data-bk="file">הורד קובץ גיבוי</button></div>')+'<label style="margin-top:12px">שחזור מקובץ גיבוי, או טעינת קובץ פרטי העסק<input type="file" id="bkf" accept=".json,application/json"></label><details style="margin-top:12px"'+(guestOnClaude()?' open':'')+'><summary style="cursor:pointer;color:var(--blue);font-weight:500">גיבוי כטקסט</summary><label style="margin-top:8px">נתוני גיבוי<textarea id="bk" style="direction:ltr;font-size:12px"></textarea></label><div class="row"><button class="btn alt" type="button" data-bk="out">הצג גיבוי</button><button class="btn alt" type="button" data-bk="copy">העתק</button><button class="btn warn" type="button" data-bk="in">שחזר מהטקסט</button></div></details><p class="hint" id="bh" role="status"></p></div>';
+}
+var LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+var libsP=null,ready=null,lastImgs=[],lastUrl=null;
+function loadLibs(){if(!libsP)libsP=Promise.all(LIBS.map(function(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=function(){libsP=null;no(new Error('lib'))};document.head.appendChild(e)})}));return libsP}
+function makePdf(j,kind){
+  return loadLibs().then(function(){return document.fonts&&document.fonts.ready?document.fonts.ready:null}).then(function(){
+    var box=document.createElement('div');box.id='pdfbox';box.innerHTML=kind==='orders'?orderPages().join(''):kind==='cert'?docCert(j):docQuote(j);document.body.appendChild(box);
+    lastImgs=[];var pages=Array.prototype.slice.call(box.children),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),i=0;
+    function next(){
+      if(i>=pages.length){box.remove();return pdf.output('blob')}
+      return window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false}).then(function(cv){
+        if(i===0&&typeof window.__pdfCanvas==='function')window.__pdfCanvas(cv);
+        if(i>0)pdf.addPage();
+        var du=cv.toDataURL('image/jpeg',0.92);lastImgs.push(du);pdf.addImage(du,'JPEG',0,0,210,Math.min(297,cv.height/cv.width*210));i++;return next();
+      });
+    }
+    return next().then(function(b){return b},function(e){box.remove();throw e});
+  });
+}
+function deliver(r){
+  var use=window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null);
+  return use.then(function(dl){
+    if(dl)return dl.save({filename:r.name,data:r.blob}).then(function(){return'saved'});
+    var file=null;try{file=new File([r.blob],r.name,{type:r.type||'application/pdf'})}catch(e){}
+    var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches; // במחשב: הורדה רגילה. חלון השיתוף של Windows נתקע בצירוף ל-Outlook
+    if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],title:r.name}).then(function(){return'shared'});
+    var a=document.createElement('a'),u=URL.createObjectURL(r.blob);a.href=u;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return'saved';
+  });
+}
+function custSend(btn,j){
+  var p=$('#ph');function say(x){p.textContent=x}
+  function send(){deliver(ready).then(function(){say('ההצעה החתומה מוכנה. שלחו אותה אל '+S.settings.biz.name+' בווטסאפ או במייל.');$('#cwr').style.display='';btn.textContent='שלח שוב את ההצעה החתומה'},
+    function(e){var c=e&&(e.code||e.name);if(c==='AbortError'||c==='declined'){say('השליחה בוטלה. אפשר ללחוץ שוב.')}else if(c==='NotAllowedError'){say('הקובץ מוכן. לחצו שוב כדי לשלוח.')}else{say('לא ניתן לשתף קובץ מהמכשיר הזה. אפשר לשלוח הודעת אישור בווטסאפ.')}$('#cwr').style.display='';btn.textContent='שלח את ההצעה החתומה'})}
+  if(ready){send();return}
+  btn.disabled=true;say('מכין את ההצעה החתומה, כמה שניות.');
+  makePdf(j,'quote').then(function(blob){btn.disabled=false;ready={id:'cust',blob:blob,name:'hatzaa-hatuma-'+j.no+'.pdf'};send()},function(){btn.disabled=false;say('הכנת הקובץ נכשלה. אפשר לשלוח הודעת אישור בווטסאפ.');$('#cwr').style.display=''});
+}
+function pdfClick(btn,j,over){
+  var p=$('#ph'),label='שמור / שלח PDF',kind=over||V.kind;
+  function say(t){if(p)p.textContent=t}
+  function send(){
+    var rb=ready;deliver(ready).then(function(how){
+      if(how==='saved'&&!hostedOnClaude()&&p){if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(rb.blob);
+        if(kind==='cert'&&!j.certSentAt&&j.id!=='draft'){j.certSentAt=today();addLog(j,'תעודת ההתקנה הופקה לשליחה');save()}p.innerHTML='הקובץ ירד לתיקיית ההורדות (Ctrl+J להצגת ההורדות). לא ירד? <a href="'+lastUrl+'" download="'+esc(rb.name)+'" style="font-weight:700">לחצו כאן להורדה</a> או <a href="'+lastUrl+'" target="_blank" rel="noopener" style="font-weight:700">פתחו את ה-PDF בלשונית חדשה</a>.';ready=null;btn.textContent=label;return}
+      say(hostedOnClaude()?'אם הקובץ נשמר, אפשר לשלוח אותו בווטסאפ או במייל. אם הופיעה הודעה שההורדה חסומה, לחצו "הצג כתמונה לשיתוף".':'הקובץ מוכן. משם אפשר לשלוח אותו בווטסאפ או במייל.');ready=null;btn.textContent=label},
+    function(e){var c=e&&(e.code||e.name);
+      if(c==='declined'||c==='AbortError'){say('השמירה בוטלה. אפשר ללחוץ שוב.');btn.textContent='שלח את ה-PDF המוכן'}
+      else if(c==='NotAllowedError'||c==='rate_limited'){say('ה-PDF מוכן. לחצו שוב כדי לשמור או לשתף אותו.');btn.textContent='שלח את ה-PDF המוכן'}
+      else{say(hostedOnClaude()?'לא ניתן לשמור קובץ בתצוגה הזו. לחצו "הצג כתמונה לשיתוף".':'לא ניתן לשמור קובץ בתצוגה הזו. אפשר להשתמש בכפתור "הדפס".');ready=null;btn.textContent=label}});
+  }
+  if(ready&&ready.id===j.id+kind){send();return}
+  btn.disabled=true;btn.textContent='מכין PDF…';say('מכין את הקובץ, כמה שניות.');
+  makePdf(j,kind).then(function(blob){btn.disabled=false;ready={id:j.id+kind,blob:blob,name:(kind==='orders'?'sefer-hazmanot-':kind==='cert'?'teudat-hatkana-':'hatzaat-mechir-')+j.no+'.pdf'};send()},
+  function(){btn.disabled=false;btn.textContent=label;say('הכנת ה-PDF נכשלה. בדקו שיש חיבור לאינטרנט ונסו שוב, או השתמשו בכפתור "הדפס".')});
+}
+function render(){
+  var j=cur();
+  if(CUSTOMER){$('#nav').innerHTML='';$('#view').innerHTML=viewCustomer(V.draft);initPad();custState();return}
+  if((V.name==='job'||V.name==='doc')&&!j)V={name:'list',kind:V.kind||'quote',id:null};
+  nav();
+  $('#view').innerHTML=V.name==='settings'?viewSettings():V.name==='orders'?viewOrders():V.name==='surveys'?viewSurveys():V.name==='job'?viewJob(j):V.name==='doc'?viewDoc(j):viewList(V.kind);
+  if(V.name==='doc'){zsCheck();initPad()}
+  window.scrollTo(0,0);
+}
+function formData(f){var o={};Array.prototype.forEach.call(f.elements,function(e){if(e.name)o[e.name]=e.value.trim()});return o}
+function zsCheck(){
+  var j=cur(),box=$('#zw');if(!j||!box)return;
+  if(V.kind!=='cert'){box.innerHTML='';return}
+  var zs=parseFloat(j.c.zs),br=parseFloat(j.c.breaker);
+  if(zs>0&&br>0){var max=230/(10*br);box.innerHTML=zs>max?'<div class="warnbox">שים לב: Zs שהוקלד ('+zs+'Ω) גבוה מהערך המרבי המחושב למפסק מסוג C של '+br+'A (כ-'+max.toFixed(2)+'Ω). כדאי לבדוק את המדידה או את ההקלדה.</div>':''}else box.innerHTML='';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go],[data-new],[data-open],[data-doc],[data-mark],[data-del],[data-print],[data-bk],[data-addinc],[data-pdf],[data-opdf],[data-padclear],[data-copylink],[data-csend],[data-sgdel],[data-img],[data-sv],[data-svdel],[data-sendq],[data-sends]');if(!t)return;
+  var j=cur(),d=t.dataset;
+  if(d.sendq&&j){var lk=custLink(j);window.open(waLink(j.q.phone,'שלום '+j.q.name+', זו הצעת מחיר מס׳ '+j.no+' מ'+S.settings.biz.name+'. לצפייה, חתימה ואישור: '+lk),'_blank','noopener');if(!j.sentAt){j.sentAt=today();addLog(j,'ההצעה נשלחה ללקוח לחתימה');save()}$('#tb').outerHTML=toolbar(j);return}
+  if(d.sends&&j){window.open(waLink(j.q.phone,'שלום '+j.q.name+', תודה שבחרת ב'+S.settings.biz.name+'. נשמח אם תמלא/י סקר קצר: '+surveyLink()),'_blank','noopener');addLog(j,'נשלח סקר ללקוח');save();return}
+  if(d.sgdel){S.settings.sig='';ready=null;save();render();return}
+  if(d.sv){var r=parseSurvey($('#svt').value),sh=$('#svh');if(!r){sh.textContent='לא זוהתה הודעת סקר. יש להדביק את ההודעה כולה, כפי שהתקבלה בווטסאפ.';return}
+    var sig=JSON.stringify([r.a,r.rec,r.note]);if(S.surveys.some(function(x){return x.date===today()&&JSON.stringify([x.a,x.rec,x.note])===sig})){sh.textContent='הסקר הזה כבר נקלט היום. לא נוסף שוב.';return}
+    r.id='s'+Date.now()+Math.random().toString(36).slice(2,6);r.date=today();r.name=$('#svn').value.trim();S.surveys.push(r);save();render();$('#svh').textContent='הסקר נקלט.';return}
+  if(d.svdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='לחץ שוב למחיקה';return}S.surveys=S.surveys.filter(function(x){return x.id!==d.svdel});save();render();return}
+  if(d.padclear&&j){var pc=$('#pad');if(pc)pc.getContext('2d').clearRect(0,0,pc.width,pc.height);j.q.sig='';j.q.signedAt='';sigChanged(j);return}
+  if(d.copylink&&j){var lh=$('#lh'),lk=custLink(j);try{navigator.clipboard.writeText(lk).then(function(){lh.textContent='הקישור הועתק.'},function(){lh.textContent=lk})}catch(err){lh.textContent=lk}return}
+  if(d.csend&&j){custSend(t,j);return}
+  if(d.img==='orders'){showImgs(t,null,'orders');return}
+  if(d.img&&j){showImgs(t,j);return}
+  if(d.pdf&&j){pdfClick(t,j);return}
+  if(d.opdf){pdfClick(t,{id:'orders'+S.orders.length,no:today()},'orders');return}
+  if(d.addinc&&j){var ni=$('#newinc'),tx=ni.value.trim();if(tx){j.q.items.push({t:tx,on:true});commit(j);ready=null;save();$('#incw').outerHTML=INC(j)}return}
+  if(d.go){V=(d.go==='settings'||d.go==='orders'||d.go==='surveys')?{name:d.go,kind:V.kind,id:null,svp:'all'}:{name:'list',kind:d.go,id:null};render()}
+  else if(d['new']){V={name:'doc',kind:d['new'],id:'draft',draft:newDraft(d['new'])};render()}
+  else if(d.open){V={name:'doc',kind:V.kind,id:d.open};render()}
+  else if(d.doc&&j){V.name='doc';render()}
+  else if(d.mark&&j){var k=d.mark,names={sentAt:'ההצעה נשלחה ללקוח',approvedAt:'הלקוח אישר את ההצעה',surveyAt:'התקבל סקר שביעות רצון',certSentAt:'תעודת ההתקנה נשלחה'};
+    if(j[k]){j[k]='';addLog(j,'בוטל הסימון: '+names[k]);if(k==='approvedAt')cancelOrder(j)}else{j[k]=today();addLog(j,names[k]);if(k==='approvedAt')addOrder(j)}save();render()}
+  else if(d.del&&j){if(d.del==='1'){d.del='2';t.textContent='לחץ שוב לאישור המחיקה'}else{var c=coll(V.kind);c.splice(c.indexOf(j),1);save();V={name:'list',kind:V.kind,id:null};render()}}
+  else if(d.print){try{window.print()}catch(err){}var p=$('#ph');if(p)p.textContent='אם חלון ההדפסה לא נפתח (למשל בתוך Claude), השתמשו בכפתור "שמור / שלח PDF".'}
+  else if(d.bk){var a=$('#bk'),h=$('#bh')||{};
+    if(d.bk==='file'){deliver({name:'gibui-nur-'+today()+'.json',type:'application/json',blob:new Blob([JSON.stringify(S)],{type:'application/json'})}).then(function(how){S.lastBackup=today();save();h.textContent=how==='shared'?'הגיבוי נשלח. מומלץ לשמור אותו במייל או ב-Drive.':'קובץ הגיבוי נשמר בהורדות. כדאי לשלוח אותו לעצמך במייל.'},function(e){var c=e&&(e.code||e.name);h.textContent=(c==='declined'||c==='AbortError')?'הגיבוי בוטל.':'לא ניתן להוריד קובץ בתצוגה הזו. אפשר להשתמש בגיבוי כטקסט.'})}
+    else if(d.bk==='out'){a.value=JSON.stringify(S)}
+    else if(d.bk==='copy'){if(!a.value)a.value=JSON.stringify(S);try{navigator.clipboard.writeText(a.value).then(function(){S.lastBackup=today();save();h.textContent='הגיבוי הועתק. הדביקו אותו בהודעה לעצמכם ושמרו.'},function(){h.textContent='ההעתקה נחסמה. אפשר לסמן את הטקסט ולהעתיק ידנית.'})}catch(err){h.textContent='אפשר לסמן את הטקסט ולהעתיק ידנית.'}}
+    else{restore(a.value,h)}}
+});
+function restore(text,h){try{var b=JSON.parse(text);if(b&&b.setup===true){var st=S.settings;if(b.biz)for(var k in st.biz){if(b.biz[k]!=null)st.biz[k]=String(b.biz[k])}if(b.installer)for(var k2 in st.installer){if(b.installer[k2]!=null)st.installer[k2]=String(b.installer[k2])}if(b.sig)st.sig=String(b.sig);save();h.textContent='פרטי העסק נטענו. ההצעות והנתונים הקיימים לא השתנו.';setTimeout(render,1200);return}if(!b.settings||!Array.isArray(b.jobs))throw 0;S=normalize(b);S.numReset1=true;save();h.textContent='הנתונים שוחזרו: '+S.jobs.length+' הצעות, '+S.orders.length+' הזמנות.'}catch(err){h.textContent='זה אינו גיבוי תקין. לא בוצע שינוי.'}}
+function onEdit(e){
+  var t=e.target;if(!t.classList||!t.classList.contains('ed'))return;
+  var j=cur();if(!j)return;var o=t.dataset.o,k=t.dataset.k,old=j[o][k];
+  j[o][k]=AREAS[k]?t.value:t.value.trim();
+  if(o==='q'&&k==='brand'&&V.kind==='quote'&&j.q.items&&(old===NOCH)!==(j.q.brand===NOCH)){var off=j.q.brand===NOCH,first=true;j.q.items.forEach(function(it){if(it.t.indexOf('עמדת טעינה כולל')===0){it.on=off?false:first;first=false}});var iw=$('#incw');if(iw)iw.outerHTML=INC(j)}
+  commit(j);
+  if(o==='c'&&k==='date'&&j.c.date&&j.c.date!==old)addLog(j,'תאריך התקנה: '+fmt(j.c.date));
+  ready=null;save();
+  var sel='[data-p="'+o+'.'+k+'"]';Array.prototype.forEach.call(document.querySelectorAll(sel),function(x){x.innerHTML=P(j,o,k)});
+  zsCheck();
+}
+document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+document.addEventListener('input',function(e){if(CUSTOMER&&e.target.id==='cname'){ready=null;custState()}});
+document.addEventListener('change',function(e){
+  var t=e.target,j=cur();
+  if(t.id==='sgf'&&t.files&&t.files[0]){var f=t.files[0],rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(420,im.width),hh=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=hh;c.getContext('2d').drawImage(im,0,0,w,hh);S.settings.sig=c.toDataURL('image/png');ready=null;save();render();$('#sgh').textContent='החתימה נשמרה.'};im.onerror=function(){$('#sgh').textContent='לא ניתן לקרוא את התמונה.'};im.src=String(rd.result)};rd.readAsDataURL(f);return}
+  if(t.id==='bkf'&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){restore(String(fr.result),$('#bh'))};fr.readAsText(t.files[0]);return}
+  if(t.id==='svp'){V.svp=t.value;render();return}
+  if(!t.dataset||!j)return;
+  if(t.dataset.inc!==undefined){j.q.items[Number(t.dataset.inc)].on=t.checked;commit(j);ready=null;save();$('#incp').innerHTML=incP(j)}
+  else if(t.dataset.pull&&t.value){var q=S.jobs.filter(function(x){return x.id===t.value})[0];if(!q)return;
+    j.q.name=q.q.name;j.q.taxId=q.q.taxId||'';j.q.address=q.q.address;j.q.phone=q.q.phone;j.q.brand=q.q.brand;j.c.charge=q.q.amp;j.from=q.no;
+    commit(j);addLog(j,'פרטי הלקוח נשלפו מהצעה מס׳ '+q.no);ready=null;save();$('#dw').innerHTML=docCert(j);var p=$('#ph');if(p)p.textContent='הפרטים נשלפו מהצעה מס׳ '+q.no+'. אפשר לתקן אותם על המסמך.'}
+});
+document.addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,d=formData(f),j=cur(),st=S.settings;
+  if(f.id==='lf'&&j){if(d.text){addLog(j,d.text);save();render()}}
+  else if(f.id==='sf'){
+    Object.keys(d).forEach(function(k){if(k.indexOf('b_')===0)st.biz[k.slice(2)]=d[k];else if(k.indexOf('i_')===0)st.installer[k.slice(2)]=d[k];else if(k==='nextNo'||k==='nextCertNo'||k==='nextOrderNo')st[k]=Number(d[k])||st[k];else st[k]=d[k]});
+    save();$('#sh').textContent='ההגדרות נשמרו.';
+  }
+});
+var cj=readCust();
+if(cj){CUSTOMER=true;V={name:'cust',kind:'quote',id:'draft',draft:cj};var tp=document.querySelector('.top small');if(tp)tp.textContent='הצעת מחיר לאישור';}
+render();
+if(!CUSTOMER)initCloud();else setSync('');
+})();
+</script>
+<script>
+/* בדיקת עדכון: בכל חזרה לאפליקציה בודקים אם עלתה גרסה חדשה, ומציעים לרענן */
+(function(){
+  var m=document.querySelector('meta[name=appver]'),cur=m?m.content:'',busy=false,last=0;
+  if(!cur||cur==='dev'||!/^https?:$/.test(location.protocol)||/claude/i.test(location.hostname))return;
+  var url=location.href.split('#')[0];
+  function bar(v){
+    if(document.getElementById('updbar'))return;
+    var b=document.createElement('button');b.id='updbar';b.type='button';b.className='noprint';
+    b.textContent='יש גרסה חדשה ('+v+'). לחצו כאן לעדכון';
+    b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;border:0;padding:14px 12px;background:#F5B301;color:#14294B;font:700 16px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+    b.onclick=function(){b.textContent='מעדכן…';location.reload()};
+    document.body.appendChild(b);
+  }
+  function check(){
+    if(busy||Date.now()-last<60000||document.hidden)return;busy=true;last=Date.now();
+    fetch(url,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var x=t.match(/<meta name="appver" content="([^"]+)"/);if(x&&x[1]!==cur)bar(x[1]);
+    }).catch(function(){}).then(function(){busy=false});
+  }
+  document.addEventListener('visibilitychange',check);window.addEventListener('focus',check);window.addEventListener('pageshow',check);
+  setInterval(check,30*60*1000);setTimeout(check,4000);
+})();
+</script>
+</body>
+</html>
